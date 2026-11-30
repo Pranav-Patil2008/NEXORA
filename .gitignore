@@ -1,0 +1,79 @@
+
+# ==========================================
+# NEXORA - Root Git Ignore
+# ==========================================
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+.env*
+!.env.example
+**/.env
+**/.env.*
+**/.env*
+!**/.env.example
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Runtime user uploads
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local and temporary files
+*.local
+*.tmp
+*.bak
+tmp/
+temp/
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Operating system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Generated dependency audit report
+server/audit-report.json
+
+# Generated security audit report
+server/audit-report.json
+
+# ==========================================
+# Keep project documentation tracked
+# ==========================================
+# GETTING_STARTED.md
+# API_DOC.md

@@ -1,0 +1,846 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  --nx-bg: #f6f8fc;
+  --nx-surface: rgba(255, 255, 255, 0.86);
+  --nx-surface-solid: #ffffff;
+  --nx-text: #0f172a;
+  --nx-muted: #64748b;
+  --nx-border: rgba(148, 163, 184, 0.22);
+  --nx-primary: #4f46e5;
+  --nx-primary-2: #7c3aed;
+  --nx-cyan: #06b6d4;
+  --nx-shadow: 0 18px 55px rgba(15, 23, 42, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(99, 102, 241, 0.1),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(6, 182, 212, 0.09),
+      transparent 28rem
+    ),
+    var(--nx-bg);
+  color: var(--nx-text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.3);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.2);
+}
+
+html.dark body {
+  --nx-bg: #070b16;
+  --nx-surface-solid: #0f172a;
+  --nx-text: #e5e7eb;
+  --nx-muted: #94a3b8;
+  --nx-border: rgba(148, 163, 184, 0.16);
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(99, 102, 241, 0.14),
+      transparent 28rem
+    ),
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(6, 182, 212, 0.1),
+      transparent 28rem
+    ),
+    #070b16;
+  color: #e5e7eb;
+}
+html.dark .nx-card,
+html.dark .nx-stat {
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, 0.15);
+}
+html.dark .nx-section-title,
+html.dark .nx-stat p,
+html.dark .nx-card h1,
+html.dark .nx-card h2,
+html.dark .nx-card h3 {
+  color: #f8fafc;
+}
+html.dark .nx-section-copy {
+  color: #94a3b8;
+}
+html.dark .nx-btn-secondary {
+  background: rgba(15, 23, 42, 0.75);
+  color: #a5b4fc;
+  border-color: rgba(129, 140, 248, 0.25);
+}
+
+/* ===== NEXORA design system ===== */
+.nx-page {
+  position: relative;
+  min-height: 100%;
+}
+.nx-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: radial-gradient(
+    rgba(99, 102, 241, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+}
+
+.nx-glass {
+  background: var(--nx-surface);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--nx-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.nx-card {
+  border: 1px solid var(--nx-border);
+  border-radius: 22px;
+  background: var(--nx-surface-solid);
+  box-shadow: 0 12px 38px rgba(15, 23, 42, 0.07);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+.nx-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.11);
+  border-color: rgba(99, 102, 241, 0.22);
+}
+
+.nx-gradient-text {
+  background: linear-gradient(110deg, #4f46e5 0%, #7c3aed 45%, #0891b2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nx-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 13px;
+  padding: 0.72rem 1.05rem;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+.nx-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.32);
+  filter: saturate(1.08);
+}
+.nx-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  border-radius: 13px;
+  padding: 0.72rem 1.05rem;
+  background: rgba(255, 255, 255, 0.78);
+  color: #3730a3;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+.nx-btn-secondary:hover {
+  background: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.nx-section-label {
+  color: #6366f1;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.nx-section-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  color: #0f172a;
+}
+.nx-section-copy {
+  margin-top: 0.45rem;
+  color: #64748b;
+  max-width: 42rem;
+}
+
+.nx-stat {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 1.15rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(248, 250, 252, 0.8)
+  );
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+.nx-stat::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -35px;
+  top: -35px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.nx-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  color: white;
+  background:
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(34, 211, 238, 0.35),
+      transparent 17rem
+    ),
+    radial-gradient(
+      circle at 20% 110%,
+      rgba(168, 85, 247, 0.38),
+      transparent 20rem
+    ),
+    linear-gradient(135deg, #111827 0%, #312e81 48%, #0e7490 100%);
+  box-shadow: 0 28px 75px rgba(30, 41, 59, 0.22);
+}
+.nx-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to right, black, transparent 85%);
+}
+.nx-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(1px);
+  animation: nx-float 7s ease-in-out infinite;
+}
+@keyframes nx-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.04);
+  }
+}
+@keyframes nx-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+.nx-shimmer {
+  background-size: 200% auto;
+  animation: nx-shimmer 5s linear infinite;
+}
+
+.nx-event-card {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07);
+  transition: 0.28s ease;
+}
+.nx-event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.13);
+}
+.nx-event-image {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+.nx-event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.nx-event-card:hover .nx-event-image img {
+  transform: scale(1.06);
+}
+.nx-event-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.38), transparent 55%);
+  pointer-events: none;
+}
+.nx-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.32rem 0.62rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.nx-sidebar {
+  background: linear-gradient(180deg, #0f172a 0%, #172554 52%, #312e81 100%);
+  box-shadow: 16px 0 40px rgba(15, 23, 42, 0.14);
+}
+.nx-nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.18rem 0.65rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  transition: 0.2s ease;
+}
+.nx-nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(2px);
+}
+.nx-nav-link.active {
+  color: #fff;
+  background: linear-gradient(
+    90deg,
+    rgba(99, 102, 241, 0.45),
+    rgba(6, 182, 212, 0.16)
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.nx-nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: -0.65rem;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 999px;
+  background: #67e8f9;
+  box-shadow: 0 0 14px #67e8f9;
+}
+
+.nx-footer {
+  background: linear-gradient(135deg, #0f172a, #1e1b4b 60%, #083344);
+  color: #cbd5e1;
+}
+.nx-footer a:hover {
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.nx-auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(99, 102, 241, 0.3),
+      transparent 24rem
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(6, 182, 212, 0.22),
+      transparent 24rem
+    ),
+    linear-gradient(135deg, #020617, #111827 55%, #172554);
+}
+.nx-auth-card {
+  width: min(100%, 470px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(24px);
+}
+.nx-auth-card input {
+  border-radius: 13px !important;
+  min-height: 46px;
+  transition: 0.2s ease;
+}
+.nx-auth-card input:focus {
+  border-color: #6366f1 !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+}
+
+/* Improve existing Tailwind form controls across the app without requiring a rewrite. */
+main input:not([type="checkbox"]):not([type="radio"]),
+main textarea,
+main select {
+  border-radius: 12px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+main input:not([type="checkbox"]):not([type="radio"]):focus,
+main textarea:focus,
+main select:focus {
+  border-color: rgba(99, 102, 241, 0.65) !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.09) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  .certificate-sheet {
+    min-height: 90vh;
+  }
+}
+
+/* Phase 7: final polish */
+.nx-event-card {
+  color: var(--nx-text);
+}
+.nx-event-card .bg-slate-50\/80 {
+  background: rgba(248, 250, 252, 0.88);
+}
+.nx-btn-primary:disabled,
+.nx-btn-secondary:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+.nx-card:focus-within {
+  border-color: rgba(99, 102, 241, 0.32);
+}
+.nx-skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 100;
+  border-radius: 0.75rem;
+  background: #111827;
+  color: #fff;
+  padding: 0.7rem 1rem;
+  font-weight: 800;
+  transition: top 0.2s;
+}
+.nx-skip-link:focus {
+  top: 1rem;
+}
+@media (max-width: 640px) {
+  .nx-hero {
+    border-radius: 22px;
+  }
+  .nx-section-title {
+    font-size: 1.55rem;
+  }
+  .nx-card {
+    border-radius: 18px;
+  }
+  .nx-btn-primary,
+  .nx-btn-secondary {
+    min-height: 44px;
+  }
+}
+html.dark .nx-event-card {
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, 0.15);
+}
+html.dark .nx-event-card h3,
+html.dark .nx-event-card p {
+  color: #e5e7eb;
+}
+html.dark .nx-event-card .text-slate-500,
+html.dark .nx-event-card .text-slate-600 {
+  color: #94a3b8;
+}
+html.dark .nx-event-card .border-slate-100 {
+  border-color: rgba(148, 163, 184, 0.12);
+}
+html.dark .nx-event-card .bg-slate-50\/80 {
+  background: rgba(2, 6, 23, 0.45);
+}
+html.dark main input:not([type="checkbox"]):not([type="radio"]),
+html.dark main textarea,
+html.dark main select {
+  background: #0f172a;
+  color: #e5e7eb;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+/* ===== Final global dark-mode coverage for legacy light-only pages ===== */
+html.dark body,
+html.dark #root { background-color: #070b16; color: #e5e7eb; }
+html.dark [class~="bg-white"]:not([class*="dark:bg-"]) { background-color: #0f172a; }
+html.dark [class~="bg-slate-50"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-gray-50"]:not([class*="dark:bg-"]) { background-color: #0b1220; }
+html.dark [class~="bg-slate-100"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-gray-100"]:not([class*="dark:bg-"]) { background-color: #111827; }
+html.dark [class~="bg-slate-200"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-gray-200"]:not([class*="dark:bg-"]) { background-color: #1e293b; }
+html.dark [class~="text-slate-900"]:not([class*="dark:text-"]),
+html.dark [class~="text-slate-800"]:not([class*="dark:text-"]),
+html.dark [class~="text-gray-900"]:not([class*="dark:text-"]),
+html.dark [class~="text-gray-800"]:not([class*="dark:text-"]) { color: #f8fafc; }
+html.dark [class~="text-slate-700"]:not([class*="dark:text-"]),
+html.dark [class~="text-gray-700"]:not([class*="dark:text-"]) { color: #e2e8f0; }
+html.dark [class~="text-slate-600"]:not([class*="dark:text-"]),
+html.dark [class~="text-gray-600"]:not([class*="dark:text-"]) { color: #cbd5e1; }
+html.dark [class~="text-slate-500"]:not([class*="dark:text-"]),
+html.dark [class~="text-gray-500"]:not([class*="dark:text-"]),
+html.dark [class~="text-slate-400"]:not([class*="dark:text-"]),
+html.dark [class~="text-gray-400"]:not([class*="dark:text-"]) { color: #94a3b8; }
+html.dark [class~="border-slate-200"]:not([class*="dark:border-"]),
+html.dark [class~="border-slate-300"]:not([class*="dark:border-"]),
+html.dark [class~="border-gray-200"]:not([class*="dark:border-"]),
+html.dark [class~="border-gray-300"]:not([class*="dark:border-"]) { border-color: rgba(148,163,184,.18); }
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select { color-scheme: dark; }
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([class*="dark:bg-"]),
+html.dark textarea:not([class*="dark:bg-"]),
+html.dark select:not([class*="dark:bg-"]) { background-color:#0f172a; color:#f8fafc; border-color:rgba(148,163,184,.2); }
+html.dark input::placeholder, html.dark textarea::placeholder { color:#64748b; }
+html.dark option { background:#0f172a; color:#f8fafc; }
+
+/* MUI surfaces/forms used by announcements and leaderboards */
+html.dark .MuiPaper-root { background-color: #0f172a; color: #e5e7eb; background-image: none; }
+html.dark .MuiDialog-paper { background-color: #0f172a; color: #e5e7eb; }
+html.dark .MuiTypography-root { color: inherit; }
+html.dark .MuiInputBase-root { color: #f8fafc; background-color: #0b1220; }
+html.dark .MuiOutlinedInput-notchedOutline { border-color: rgba(148,163,184,.25); }
+html.dark .MuiInputLabel-root { color: #94a3b8; }
+html.dark .MuiSelect-icon { color: #94a3b8; }
+html.dark .MuiMenu-paper { background-color: #0f172a; color: #e5e7eb; }
+html.dark .MuiMenuItem-root:hover { background-color: rgba(99,102,241,.12); }
+
+/* Neutral Tailwind opacity variants used by older pages */
+html.dark [class~="bg-white/60"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-white/70"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-white/75"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-white/80"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-white/90"]:not([class*="dark:bg-"]) { background-color: rgba(15,23,42,.82); }
+html.dark [class~="bg-slate-50/60"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-slate-50/70"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-slate-50/80"]:not([class*="dark:bg-"]) { background-color: rgba(11,18,32,.88); }
+html.dark [class~="bg-slate-100/80"]:not([class*="dark:bg-"]) { background-color: rgba(17,24,39,.9); }
+html.dark [class~="text-slate-950"]:not([class*="dark:text-"]) { color: #f8fafc; }
+html.dark [class~="border-slate-100"]:not([class*="dark:border-"]) { border-color: rgba(148,163,184,.12); }
+
+/* Leaderboard dark-mode hardening */
+html.dark .MuiTableContainer-root { background: #0f172a; border: 1px solid rgba(148,163,184,.16); }
+html.dark .MuiTable-root { background: #0f172a; }
+html.dark .MuiTableCell-root { color: #e5e7eb; border-bottom-color: rgba(148,163,184,.14); }
+html.dark .MuiTableHead-root .MuiTableCell-root { color: #ffffff; background: #3730a3; }
+html.dark .MuiTableRow-root:hover .MuiTableCell-root { background-color: rgba(99,102,241,.10); }
+html.dark .MuiChip-outlined { color: #c4b5fd; border-color: rgba(167,139,250,.45); }
+
+/* ===== NEXORA GAME-LAYER ===== */
+.nx-game-card { position: relative; overflow: hidden; border: 1px solid rgba(99,102,241,.16); border-radius: 24px; background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(248,250,252,.9)); box-shadow: 0 18px 50px rgba(15,23,42,.08); transition: transform .22s ease, box-shadow .22s ease; }
+.nx-game-card:hover { transform: translateY(-4px); box-shadow: 0 28px 65px rgba(79,70,229,.14); }
+.nx-xp-bar { height: 8px; overflow: hidden; border-radius: 999px; background: rgba(148,163,184,.18); }
+.nx-xp-bar > span { display:block; height:100%; border-radius:inherit; background: linear-gradient(90deg,#22d3ee,#6366f1,#a855f7); box-shadow: 0 0 18px rgba(99,102,241,.35); }
+.nx-badge-pop { animation: nx-badge-pop .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes nx-badge-pop { 0%{transform:scale(.7) rotate(-6deg);opacity:0} 70%{transform:scale(1.08) rotate(2deg)} 100%{transform:scale(1);opacity:1} }
+.nx-event-image { background: linear-gradient(135deg,#1e293b,#4338ca,#0891b2); }
+.nx-event-image img { display:block; }
+.dark .nx-game-card { background: linear-gradient(145deg, rgba(15,23,42,.96), rgba(17,24,39,.94)); border-color: rgba(129,140,248,.18); }
+
+/* =========================================================
+   NEXORA QUEST DESIGN SYSTEM — PASS 2
+   A shared progression layer keeps every authenticated page
+   feeling like the same campus game instead of separate CRUD screens.
+========================================================= */
+.nx-quest-hud {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 0;
+  border: 1px solid rgba(99, 102, 241, .16);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(124, 58, 237, .14), transparent 28%),
+    radial-gradient(circle at 100% 100%, rgba(6, 182, 212, .12), transparent 30%),
+    color-mix(in srgb, var(--nx-surface-solid) 94%, #ffffff 6%);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, .07);
+}
+.nx-quest-hud::after {
+  content: "";
+  position: absolute;
+  inset: auto -40px -70px auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(99, 102, 241, .16), transparent 68%);
+  pointer-events: none;
+}
+.nx-quest-hud-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.nx-quest-avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #06b6d4);
+  box-shadow: 0 9px 22px rgba(79, 70, 229, .24);
+}
+.nx-quest-kicker {
+  color: #7c3aed;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nx-quest-title {
+  color: var(--nx-text);
+  font-size: 12px;
+  font-weight: 900;
+}
+.nx-quest-progress {
+  height: 7px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .16);
+}
+.nx-quest-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #06b6d4, #4f46e5, #7c3aed);
+  box-shadow: 0 0 18px rgba(99, 102, 241, .35);
+  transition: width .5s ease;
+}
+.nx-quest-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(148, 163, 184, .14);
+  background: rgba(148, 163, 184, .035);
+}
+.nx-quest-stats > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 6px;
+  color: #7c3aed;
+  font-size: 11px;
+}
+.nx-quest-stats > div + div { border-left: 1px solid rgba(148, 163, 184, .12); }
+.nx-quest-stats b { color: var(--nx-text); font-size: 12px; }
+.nx-quest-stats span { color: var(--nx-muted); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.nx-quest-mini {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(124, 58, 237, .16);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(124,58,237,.07), rgba(6,182,212,.05));
+  transition: transform .2s ease, border-color .2s ease;
+}
+.nx-quest-mini:hover { transform: translateY(-1px); border-color: rgba(124,58,237,.3); }
+.nx-quest-mini-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: white; background: linear-gradient(135deg,#4f46e5,#7c3aed); }
+.nx-xp-ring {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: #6d28d9;
+  font-size: 8px;
+  font-weight: 900;
+  background: conic-gradient(#7c3aed var(--nx-progress), rgba(148,163,184,.18) 0);
+  position: relative;
+}
+.nx-xp-ring::after { content: ""; position: absolute; inset: 3px; border-radius: inherit; background: var(--nx-surface-solid); z-index: 0; }
+.nx-xp-ring { isolation: isolate; }
+.nx-xp-ring { line-height: 1; }
+.nx-xp-ring { color: #6d28d9; }
+.nx-xp-ring::after { z-index: -1; }
+
+/* Shared gamified page rhythm for older pages that still use plain padding. */
+.nx-page > .nx-legacy-page,
+.nx-gamified-page { position: relative; }
+.nx-page .nx-card,
+.nx-page [class*="rounded-2xl"][class*="border"] { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.nx-page .nx-card:hover,
+.nx-page [class*="rounded-2xl"][class*="border"]:hover { border-color: rgba(99,102,241,.22); }
+
+@media (max-width: 640px) {
+  .nx-quest-hud-main { padding: 10px; }
+  .nx-quest-avatar { width: 34px; height: 34px; border-radius: 11px; }
+  .nx-quest-stats > div { padding-inline: 3px; }
+  .nx-quest-stats span { display: none; }
+}
+html.dark .nx-quest-hud { background: radial-gradient(circle at 0% 0%, rgba(124,58,237,.16), transparent 30%), radial-gradient(circle at 100% 100%, rgba(6,182,212,.1), transparent 32%), #0f172a; border-color: rgba(129,140,248,.2); }
+html.dark .nx-quest-progress { background: rgba(255,255,255,.08); }
+
+
+/* =========================================================
+   NEXORA FINAL THEME HARDENING
+   Keeps legacy pages readable in both themes without forcing
+   every older component to be rewritten.
+========================================================= */
+
+html {
+  color-scheme: light;
+  background: var(--nx-bg);
+}
+
+html.dark {
+  color-scheme: dark;
+  background: #070b16;
+}
+
+html.dark body {
+  min-height: 100vh;
+}
+
+/* Common legacy pastel surfaces */
+html.dark [class~="bg-indigo-50"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-blue-50"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-violet-50"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-cyan-50"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-emerald-50"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-amber-50"]:not([class*="dark:bg-"]),
+html.dark [class~="bg-rose-50"]:not([class*="dark:bg-"]) {
+  background-color: rgba(15, 23, 42, 0.72);
+}
+
+html.dark [class~="text-indigo-600"]:not([class*="dark:text-"]),
+html.dark [class~="text-blue-600"]:not([class*="dark:text-"]),
+html.dark [class~="text-violet-600"]:not([class*="dark:text-"]) {
+  color: #a5b4fc;
+}
+
+html.dark [class~="text-cyan-600"]:not([class*="dark:text-"]) {
+  color: #67e8f9;
+}
+
+html.dark [class~="text-emerald-600"]:not([class*="dark:text-"]) {
+  color: #6ee7b7;
+}
+
+html.dark [class~="text-amber-600"]:not([class*="dark:text-"]) {
+  color: #fcd34d;
+}
+
+html.dark [class~="text-rose-600"]:not([class*="dark:text-"]) {
+  color: #fda4af;
+}
+
+/* Dialog/dropdown surfaces created outside <main> */
+html.dark [role="dialog"],
+html.dark [role="menu"] {
+  color: #e5e7eb;
+}
+
+html.dark hr {
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+/* Scrollbars */
+html.dark {
+  scrollbar-color: #334155 #070b16;
+}
+
+html:not(.dark) {
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+/* Avoid accidental white flash while theme is switching */
+html,
+body,
+#root,
+.nx-card,
+.nx-stat,
+.nx-event-card,
+.nx-btn-secondary,
+.nx-auth-card,
+input,
+textarea,
+select,
+button {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}

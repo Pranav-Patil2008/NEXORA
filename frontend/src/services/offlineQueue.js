@@ -1,0 +1,6 @@
+const DB="nexora-offline",STORE="attendance";
+const open=()=>new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+export const queueAttendance=async token=>{if(!("indexedDB" in window))return false;const db=await open();await new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).add({token,createdAt:Date.now()});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});return true};
+export const flushAttendance=async check=>{if(!("indexedDB" in window)||!navigator.onLine)return;const db=await open();const rows=await new Promise((res,rej)=>{const tx=db.transaction(STORE,"readonly");const q=tx.objectStore(STORE).getAll();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});for(const row of rows){try{await check(row.token);await new Promise((res,rej)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(row.id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)}) } catch (error) {
+  console.warn("Offline attendance sync failed; the item remains queued for retry.", error);
+}}};

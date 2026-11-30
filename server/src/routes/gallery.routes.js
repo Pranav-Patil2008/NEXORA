@@ -1,0 +1,14 @@
+import express from "express";
+import { protect, authorize } from "../middleware/auth.middleware.js";
+import { uploadGalleryImages } from "../middleware/galleryUpload.js";
+import { getEventGallery, createGallery, uploadImages, updateGallery, updateImage, deleteImage } from "../controllers/gallery.controller.js";
+import { validateObjectId } from "../middleware/validate.middleware.js";
+const router = express.Router();
+router.use(protect);
+router.get("/event/:eventId", validateObjectId("eventId"), getEventGallery);
+router.post("/event/:eventId", validateObjectId("eventId"), authorize("organizer", "admin"), createGallery);
+router.patch("/event/:eventId", validateObjectId("eventId"), authorize("organizer", "admin"), updateGallery);
+router.post("/event/:eventId/images", validateObjectId("eventId"), authorize("organizer", "admin"), uploadGalleryImages.array("images", 20), uploadImages);
+router.patch("/event/:eventId/images/:imageId", validateObjectId("eventId"), validateObjectId("imageId"), authorize("organizer", "admin"), updateImage);
+router.delete("/event/:eventId/images/:imageId", validateObjectId("eventId"), validateObjectId("imageId"), authorize("organizer", "admin"), deleteImage);
+export default router;
