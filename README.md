@@ -96,7 +96,7 @@ NEXORA/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/NEXORA.git
+git clone https://github.com/Pranav-Patil2008/NEXORA.git
 cd NEXORA
 ```
 
