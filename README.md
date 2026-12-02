@@ -1,20 +1,43 @@
-# NEXORA – College Event Management & Student Engagement Platform
 
-\<p align="center">   \<strong>Where Campus Connects\</strong> \</p>
+<div align="center">
+  <h1>🚀 NEXORA</h1>
+  <h3>College Event Management &amp; Student Engagement Platform</h3>
+</div>
 
-\<p align="center">   A comprehensive full-stack campus platform that connects students, event organisers and administrators through event management, real-time engagement, attendance tracking, achievements and intelligent assistance. \</p>
+<p align="center">
+  <em>"Where Campus Connects"</em>
+</p>
 
-\<p align="center">   \<a href="[https://nexora-frontend.onrender.com](https://nexora-frontend.onrender.com)">\<strong>🌐 Live Application\</strong>\</a> ·   \<a href="[https://nexora-1m5k.onrender.com](https://nexora-1m5k.onrender.com)">\<strong>⚙️ Backend API\</strong>\</a> \</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" alt="React 19" />   \<img src="[https://img.shields.io/badge/Node.js-24+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Node.js-24+-339933?style=for-the-badge\&logo=nodedotjs\&logoColor=white)" alt="Node.js" />   \<img src="[https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express-5-000000?style=for-the-badge\&logo=express\&logoColor=white)" alt="Express 5" />   \<img src="[https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)" alt="MongoDB" /> \</p>
+<p align="center">   A comprehensive full-stack campus platform that connects students, event organisers and administrators through event management, real-time engagement, attendance tracking, achievements and intelligent assistance. </p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Frontend-React%20%2B%20Vite-646CFF?style=flat-square&logo=vite&logoColor=white](https://img.shields.io/badge/Frontend-React%20%2B%20Vite-646CFF?style=flat-square\&logo=vite\&logoColor=white)" alt="Frontend" />   \<img src="[https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?style=flat-square&logo=nodedotjs&logoColor=white](https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?style=flat-square\&logo=nodedotjs\&logoColor=white)" alt="Backend" />   \<img src="[https://img.shields.io/badge/Real--Time-Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white](https://img.shields.io/badge/Real--Time-Socket.IO-010101?style=flat-square\&logo=socketdotio\&logoColor=white)" alt="Socket.IO" />   \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white](https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=flat-square\&logo=googlegemini\&logoColor=white)" alt="Gemini AI" />   \<img src="[https://img.shields.io/badge/Deployment-Render-46E3B7?style=flat-square&logo=render&logoColor=black](https://img.shields.io/badge/Deployment-Render-46E3B7?style=flat-square\&logo=render\&logoColor=black)" alt="Render" /> \</p>
+## 📸 Homepage Preview
 
----
+<p align="center">   <img src="frontend/src/assets/Nexora_HomePage.png"        alt="NEXORA – College Event Management Platform Homepage"        width="100%"> </p>
+
+<p align="center">   <em>Explore NEXORA – Where Campus Connects.</em> </p>
+
+## 🛠️ Technology Stack
+
+<p align="center">   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />   <img src="https://img.shields.io/badge/Node.js-24%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />   <img src="https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express 5" />   <img src="https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" /> </p>
+
+<p align="center">   <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Frontend" />   <img src="https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Backend" />   <img src="https://img.shields.io/badge/Real--Time-Socket.IO-010101?style=flat-square&logo=socketdotio&logoColor=white" alt="Socket.IO" />   <img src="https://img.shields.io/badge/AI-Google%20Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini AI" />   <img src="https://img.shields.io/badge/Deployment-Render-46E3B7?style=flat-square&logo=render&logoColor=black" alt="Render" /> </p>
 
 ## 🌐 Live Deployment
 
-NEXORA is deployed on Render with separate frontend and backend services.
+NEXORA is deployed on Render using separate frontend and backend services.
+
+
+  <a href="https://nexora-frontend.onrender.com">
+    <img src="https://img.shields.io/badge/🌐_LIVE_APPLICATION-Visit_NEXORA-2563EB?style=for-the-badge" alt="Visit NEXORA" />
+  </a>
+  &nbsp;
+  <a href="https://nexora-1m5k.onrender.com">
+    <img src="https://img.shields.io/badge/⚙️_BACKEND_API-View_API-16A34A?style=for-the-badge" alt="Backend API" />
+  </a>
+  <br/>
+   <br/>
+
 
 | Component        | Deployment                                                           |
 | ---------------- | -------------------------------------------------------------------- |
@@ -23,19 +46,6 @@ NEXORA is deployed on Render with separate frontend and backend services.
 | Hosting Platform | Render                                                               |
 | Database         | MongoDB                                                              |
 
-**Live Application:** [Visit NEXORA](https://nexora-frontend.onrender.com)
-
-## 📸 Homepage Preview
-
-<p align="center">
-  <img src="frontend/src/assets/Nexora_HomePage.png"
-       alt="NEXORA Homepage Preview"
-       width="100%">
-</p>
-
-<p align="center">
-  <em>Explore NEXORA – Where Campus Connects.</em>
-</p>
 
 ## ✨ Key Features
 
