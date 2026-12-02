@@ -25,6 +25,18 @@ NEXORA is deployed on Render with separate frontend and backend services.
 
 **Live Application:** [Visit NEXORA](https://nexora-frontend.onrender.com)
 
+## 📸 Homepage Preview
+
+<p align="center">
+  <img src="frontend/src/assets/Nexora_HomePage.png"
+       alt="NEXORA Homepage Preview"
+       width="100%">
+</p>
+
+<p align="center">
+  <em>Explore NEXORA – Where Campus Connects.</em>
+</p>
+
 ## ✨ Key Features
 
 - **Event Management:** Create, discover, register for events, manage capacity and waitlists.
