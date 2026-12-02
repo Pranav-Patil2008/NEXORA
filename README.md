@@ -41,7 +41,7 @@ NEXORA is deployed on Render using separate frontend and backend services.
 
 | Component        | Deployment                                                           |
 | ---------------- | -------------------------------------------------------------------- |
-| Frontend         | [nexora-frontend.onrender.com](https://nexora-frontend.onrender.com) |
+| Frontend         | [nexora-frontend.onrender.com](https://nexora-frontend-ls86.onrender.com/) |
 | Backend          | [nexora-1m5k.onrender.com](https://nexora-1m5k.onrender.com)         |
 | Hosting Platform | Render                                                               |
 | Database         | MongoDB                                                              |
