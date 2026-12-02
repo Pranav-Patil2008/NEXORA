@@ -159,8 +159,9 @@ const allowedOrigins = (
   "http://localhost:5173"
 )
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
+
 
 // ==========================================
 // SECURITY
@@ -179,8 +180,16 @@ app.use(
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin))
+      const normalizedOrigin = origin?.replace(/\/+$/, "");
+
+      if (
+        !origin ||
+        allowedOrigins.includes(normalizedOrigin)
+      ) {
         return callback(null, true);
+      }
+
+      console.error("Blocked CORS origin:", origin);
       return callback(new Error("CORS origin not allowed"));
     },
     credentials: true,
